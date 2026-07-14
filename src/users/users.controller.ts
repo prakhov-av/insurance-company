@@ -12,7 +12,7 @@ import {
   Post,
 } from '@nestjs/common';
 import { User } from './user.entity';
-import { Role } from './enum/role.enum';
+import { Role } from './enums/role.enum';
 
 @Controller('users')
 export class UsersController {
