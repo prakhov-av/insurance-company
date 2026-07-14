@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { CarsController } from './cars.controller';
-import { Car } from './car.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { Car } from './car.entity';
 
 @Module({
   controllers: [CarsController],

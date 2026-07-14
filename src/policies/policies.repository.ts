@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Policy } from './policy.entity';
 import { Repository } from 'typeorm';
+import { Policy } from './policy.entity';
 
 @Injectable()
 export class PoliciesRepository {

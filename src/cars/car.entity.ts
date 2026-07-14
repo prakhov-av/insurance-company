@@ -1,5 +1,11 @@
 import { User } from '../users/user.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('cars')
 export class Car {
@@ -22,6 +28,9 @@ export class Car {
   color: string;
 
   @ManyToOne((): typeof User => User, { nullable: false })
+  @JoinColumn({
+    name: 'owner_id',
+  })
   owner: User;
 
   @Column({ name: 'active', nullable: false, unique: false })

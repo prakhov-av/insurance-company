@@ -4,6 +4,7 @@ import { Car } from '../cars/car.entity';
 import {
   Column,
   Entity,
+  JoinColumn,
   JoinTable,
   ManyToMany,
   ManyToOne,
@@ -15,18 +16,19 @@ export class Policy {
   @PrimaryGeneratedColumn({ name: 'id' })
   id: number;
 
-  @Column({
-    name: 'type',
-    nullable: false,
-    type: 'enum',
-    enum: InsuranceType,
-  })
+  @Column({ name: 'type', nullable: false, type: 'enum', enum: InsuranceType })
   type: InsuranceType;
 
   @ManyToOne((): typeof User => User, { nullable: false })
+  @JoinColumn({
+    name: 'holder_id',
+  })
   holder: User;
 
   @ManyToOne((): typeof User => User, { nullable: false })
+  @JoinColumn({
+    name: 'agent_id',
+  })
   agent: User;
 
   @ManyToMany((): typeof Car => Car)
@@ -37,13 +39,13 @@ export class Policy {
   })
   cars: Car[];
 
-  @Column({ name: 'coverageInCents', nullable: false, unique: false })
+  @Column({ name: 'coverage_in_cents', nullable: false, unique: false })
   coverageInCents: number;
 
-  @Column({ name: 'issuedAt', nullable: false, unique: false })
+  @Column({ name: 'issued_at', nullable: false, unique: false })
   issuedAt: Date;
 
-  @Column({ name: 'expiresAt', nullable: false, unique: false })
+  @Column({ name: 'expires_at', nullable: false, unique: false })
   expiresAt: Date;
 
   @Column({ name: 'active', nullable: false, unique: false })

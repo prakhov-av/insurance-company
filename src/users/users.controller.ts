@@ -14,6 +14,7 @@ import {
 import { User } from './user.entity';
 import { Role } from './enums/role.enum';
 
+// localhost:3000/users
 @Controller('users')
 export class UsersController {
   // CRUD - Create Read Update Delete
@@ -32,17 +33,11 @@ export class UsersController {
     return [user1, user2];
   }
 
-  // GET IP:3000/users?id=7 -> '7' - можно так
-  // @Get()
-  // getById(@Query('id', ParseIntPipe) id: number) {
-  //
-  // }
-
-  // GET IP:3000/users/7 - предпочтительный подход
-
+  // GET 10.20.30.40:3000/users?id=7 -> '7'
+  // GET 10.20.30.40:3000/users/7 - предпочтительный подход для id
   @Get(':id')
   getById(@Param('id', ParseIntPipe) id: number): User {
-    console.log('ID:', id);
+    console.log('Id:', id);
     const user: User = new User();
     user.name = 'Vasya';
     return user;
@@ -51,7 +46,7 @@ export class UsersController {
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   update(@Param('id', ParseIntPipe) id: number, @Body() user: User): void {
-    console.log('ID:', id);
+    console.log('Id:', id);
     console.log('New name:', user.name);
   }
 
@@ -61,7 +56,7 @@ export class UsersController {
     console.log('Id:', id);
   }
 
-  // PATCH IP:3000/users/5/set-role/ADMIN
+  // PATCH 10.20.30.40:3000/users/5/set-role/ADMIN
   @Patch(':id/set-role/:role')
   @HttpCode(HttpStatus.NO_CONTENT)
   setRole(

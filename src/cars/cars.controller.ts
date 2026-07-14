@@ -15,6 +15,7 @@ import { Car } from './car.entity';
 @Controller('cars')
 export class CarsController {
   @Post()
+  @HttpCode(HttpStatus.CREATED)
   create(@Body() car: Car): Car {
     console.log('Saved car:', car);
     return car;
@@ -23,30 +24,40 @@ export class CarsController {
   @Get()
   getAll(): Car[] {
     const car1: Car = new Car();
-    car1.model = 'Mazda';
+    car1.brand = 'Toyota';
     const car2: Car = new Car();
-    car2.model = 'BMW';
+    car2.brand = 'Nissan';
     return [car1, car2];
   }
 
   @Get(':id')
   getById(@Param('id', ParseIntPipe) id: number): Car {
-    console.log('ID:', id);
+    console.log('Id:', id);
     const car: Car = new Car();
-    car.model = 'Audi';
+    car.brand = 'Honda';
     return car;
   }
 
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   update(@Param('id', ParseIntPipe) id: number, @Body() car: Car): void {
-    console.log('ID:', id);
-    console.log('New model:', car.model);
+    console.log('Id:', id);
+    console.log('New color:', car.color);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   deleteById(@Param('id', ParseIntPipe) id: number): void {
-    console.log('Id:', id);
+    console.log('Deleted id:', id);
+  }
+
+  @Patch(':carId/set-owner/:userId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  setOwner(
+    @Param('carId', ParseIntPipe) carId: number,
+    @Param('userId', ParseIntPipe) userId: number,
+  ): void {
+    console.log('Car id:', carId);
+    console.log('Owner id:', userId);
   }
 }
