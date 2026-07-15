@@ -15,7 +15,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       port: 5432,
       username: 'postgres',
       password: 'qwerty123',
-      database: 'g_84_insurance_company',
+      database: 'insurance-company',
       autoLoadEntities: true,
       synchronize: true,
     }),
