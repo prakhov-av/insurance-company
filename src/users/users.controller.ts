@@ -17,6 +17,7 @@ import { UserDto } from './dto/user.dto';
 import { UserSaveDto } from './dto/user.save-dto';
 import { UserUpdateDto } from './dto/user.update-dto';
 import { ApiOkResponse } from '@nestjs/swagger';
+import { Public, Roles } from '../auth/types/auth.decorators';
 
 // localhost:3000/users
 @Controller('users')
@@ -24,6 +25,9 @@ export class UsersController {
   constructor(private readonly service: UsersService) {}
 
   // CRUD - Create Read Update Delete
+
+  // @Public()// Используется ТОЛЬКО при первом запуске программы
+  @Roles(Role.ADMIN, Role.AGENT)// Используется при дальнейшей работе
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @ApiOkResponse({
@@ -33,6 +37,7 @@ export class UsersController {
     return this.service.create(saveDto);
   }
 
+  @Roles(Role.ADMIN, Role.AGENT)
   @Get()
   @ApiOkResponse({
     type: UserDto,
@@ -44,6 +49,7 @@ export class UsersController {
 
   // GET 10.20.30.40:3000/users?id=7 -> '7'
   // GET 10.20.30.40:3000/users/7 - предпочтительный подход для id
+  @Roles(Role.ADMIN, Role.AGENT)
   @Get(':id')
   @ApiOkResponse({
     type: UserDto,
@@ -52,6 +58,7 @@ export class UsersController {
     return this.service.getActiveUserById(id);
   }
 
+  @Roles(Role.ADMIN, Role.AGENT)
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async update(
@@ -61,12 +68,14 @@ export class UsersController {
     await this.service.update(id, updateDto);
   }
 
+  @Roles(Role.ADMIN)
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteById(@Param('id', ParseIntPipe) id: number): Promise<void> {
     await this.service.deleteById(id);
   }
 
+  @Roles(Role.ADMIN)
   @Patch(':id/restore')
   @HttpCode(HttpStatus.NO_CONTENT)
   async restoreById(@Param('id', ParseIntPipe) id: number): Promise<void> {
@@ -74,6 +83,7 @@ export class UsersController {
   }
 
   // PATCH 10.20.30.40:3000/users/5/set-role/ADMIN
+  @Roles(Role.ADMIN)
   @Patch(':id/set-role/:role')
   @HttpCode(HttpStatus.NO_CONTENT)
   async setRole(
