@@ -25,9 +25,7 @@ export class UsersController {
   constructor(private readonly service: UsersService) {}
 
   // CRUD - Create Read Update Delete
-
-  // @Public()// Используется ТОЛЬКО при первом запуске программы
-  @Roles(Role.ADMIN, Role.AGENT)// Используется при дальнейшей работе
+  @Roles(Role.ADMIN, Role.AGENT)
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @ApiOkResponse({
@@ -91,5 +89,13 @@ export class UsersController {
     @Param('role', new ParseEnumPipe(Role)) role: Role,
   ): Promise<void> {
     await this.service.setRole(id, role);
+  }
+
+  @Public()
+  @Post('register')
+  @HttpCode(HttpStatus.OK)
+  async register(@Body() registrationDto: UserSaveDto): Promise<string> {
+    await this.service.register(registrationDto);
+    return 'Registration complete. Check your email.';
   }
 }
