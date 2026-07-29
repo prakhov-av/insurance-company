@@ -8,6 +8,12 @@ export const Public: () => CustomDecorator = (): CustomDecorator =>
 
 export const ROLES_KEY: string = 'roles';
 
-export const Roles: (...role: Role[]) => CustomDecorator = (
+export const Roles: (...roles: Role[]) => CustomDecorator = (
   ...roles: Role[]
 ): CustomDecorator => SetMetadata(ROLES_KEY, roles);
+
+// @Public()
+// method() {}
+
+// @Roles(AGENT, ADMIN)
+// method() {}
