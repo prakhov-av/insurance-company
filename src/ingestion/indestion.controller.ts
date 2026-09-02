@@ -16,6 +16,12 @@ export class IngestionController {
   @Post('upload')
   @UseInterceptors(FileInterceptor('file'))
   async upload(@UploadedFile() file: Express.Multer.File): Promise<void> {
+    // console.log({
+    //   originalname: file?.originalname,
+    //   mimetype: file?.mimetype,
+    //   size: file?.size,
+    // });
+
     await this.service.ingest(file);
   }
 }
