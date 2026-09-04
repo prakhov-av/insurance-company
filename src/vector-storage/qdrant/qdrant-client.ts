@@ -3,6 +3,9 @@ import { QdrantPoint } from './types/qdrant-point';
 import axios from 'axios';
 import { ConfigService } from '@nestjs/config';
 import { QdrantResult } from './types/qdrant-result';
+import { SearchFilter } from './types/filters/search-filter';
+import { SearchFilterMatcher } from './types/filters/search-filter-matcher';
+import { SearchFilterParameter } from './types/filters/search-filter-parameter';
 
 @Injectable()
 export class QdrantClient {
@@ -33,14 +36,40 @@ export class QdrantClient {
     });
   }
 
-  async getRelevantChunks(embedding: number[]): Promise<QdrantResult[]> {
+  async getRelevantChunks(
+    embedding: number[],
+    insuranceType: string,
+  ): Promise<QdrantResult[]> {
     const response = await axios.post(`${this.baseUrl}/points/search`, {
       vector: embedding,
       limit: 5,
       with_payload: true,
       with_vector: false,
+      filter: this.createSearchFilter(insuranceType),
     });
 
     return response.data.result;
+  }
+
+  private createSearchFilter(insuranceType: string): SearchFilter {
+    const filter: SearchFilter = new SearchFilter();
+
+    if (insuranceType === 'both') {
+      return filter;
+    }
+
+    const matcher1: SearchFilterMatcher = new SearchFilterMatcher();
+    matcher1.value = insuranceType;
+    const matcher2: SearchFilterMatcher = new SearchFilterMatcher();
+    matcher2.value = 'both';
+
+    const parameter1: SearchFilterParameter = new SearchFilterParameter();
+    parameter1.match = matcher1;
+    const parameter2: SearchFilterParameter = new SearchFilterParameter();
+    parameter2.match = matcher1;
+
+    filter.should = [parameter1, parameter2];
+
+    return filter;
   }
 }
