@@ -3,6 +3,7 @@ import { PromptBuilder } from './prompt.builder';
 import {
   BASE_PROMPT_FOR_AI_CHAT,
   BASE_PROMPT_FOR_INSURANCE_TYPE,
+  BASE_PROMPT_FOR_SAFETY_DETERMINATION,
 } from './constants/prompt.constants';
 
 @Injectable()
@@ -12,6 +13,10 @@ export class PromptService {
   }
 
   buildPromptForInsuranceType(): PromptBuilder {
-    return new PromptBuilder(BASE_PROMPT_FOR_INSURANCE_TYPE)
+    return new PromptBuilder(BASE_PROMPT_FOR_INSURANCE_TYPE);
+  }
+
+  buildPromptForDocumentSafetyDetermination(): PromptBuilder {
+    return new PromptBuilder(BASE_PROMPT_FOR_SAFETY_DETERMINATION);
   }
 }
